@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="t d">
+<title id="t">Cross-section of a slab home with a leak under the floor</title>
+<desc id="d">Drawing of a single-story house on a concrete slab. A copper line under the slab is leaking, and a listening sensor on the floor above picks up the sound.</desc>
+<rect width="800" height="600" fill="#f7f2e7"/>
+<path d="M0 420 C120 412 260 426 400 418 C540 410 680 424 800 416 L800 600 L0 600 Z" fill="#cdbb93"/>
+<path d="M0 470 C160 462 300 478 420 470 C560 462 700 476 800 468" fill="none" stroke="#b59f72" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+<path d="M0 520 C140 514 280 528 430 520 C580 512 700 526 800 520" fill="none" stroke="#b59f72" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+<g stroke="#1e3a2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M130 404 L132 236 L402 98 L672 238 L670 404" fill="#fffdf8"/>
+<path d="M100 252 L402 92 L704 254" fill="none"/>
+<path d="M188 404 L190 300 L262 299 L262 404" fill="#e3ecdf"/>
+<path d="M470 266 L594 265 L595 344 L470 345 Z" fill="#e3ecdf"/>
+<path d="M532 266 L532 344 M470 305 L595 305" fill="none" stroke-width="3.5"/>
+</g>
+<path d="M108 404 C260 400 540 408 694 403 L696 432 C540 437 260 430 106 434 Z" fill="#d8d0bf" stroke="#1e3a2b" stroke-width="5" stroke-linejoin="round"/>
+<path d="M150 418 l14 -6 M240 422 l12 -5 M380 419 l14 -6 M520 421 l12 -5 M630 417 l14 -6" stroke="#9d9584" stroke-width="3" stroke-linecap="round"/>
+<path d="M60 470 C200 468 330 472 452 469 C470 469 476 462 476 452 L476 384" fill="none" stroke="#c0762a" stroke-width="11" stroke-linecap="round"/>
+<path d="M476 384 L476 356 C476 348 482 344 490 344 L540 344" fill="none" stroke="#c0762a" stroke-width="9" stroke-linecap="round"/>
+<path d="M60 470 C200 468 330 472 452 469" fill="none" stroke="#e8a35a" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+<g fill="#4f93c9" stroke="#1e3a2b" stroke-width="2.5">
+<path d="M344 452 C338 462 332 470 332 477 C332 484 338 489 344 489 C350 489 356 484 356 477 C356 470 350 462 344 452 Z"/>
+<path d="M318 488 C314 494 311 498 311 502 C311 506 314 509 318 509 C322 509 325 506 325 502 C325 498 322 494 318 488 Z"/>
+<path d="M368 486 C364 492 361 496 361 500 C361 504 364 507 368 507 C372 507 375 504 375 500 C375 496 372 492 368 486 Z"/>
+</g>
+<g fill="none" stroke="#d9952f" stroke-width="4" stroke-linecap="round">
+<path d="M326 440 C334 430 354 430 362 440"/>
+<path d="M314 426 C330 408 358 408 374 426"/>
+<path d="M302 412 C326 386 362 386 386 412"/>
+</g>
+<g stroke="#1e3a2b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M318 403 L322 382 L366 382 L370 403 Z" fill="#d9952f"/>
+<path d="M344 382 C344 352 352 336 372 330" fill="none"/>
+<path d="M372 312 L420 311 L421 350 L373 351 Z" fill="#fffdf8"/>
+<path d="M382 322 L410 322 L410 338 L382 338 Z" fill="#e3ecdf" stroke-width="3"/>
+</g>
+<g fill="#1e3a2b">
+<circle cx="230" cy="352" r="5"/>
+</g>
+<g font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#1e3a2b">
+<text x="500" y="520">leak marked</text>
+<text x="500" y="546">before any cutting</text>
+</g>
+<path d="M494 512 C450 506 400 494 372 482" fill="none" stroke="#1e3a2b" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round"/>
+</svg>

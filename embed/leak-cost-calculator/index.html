@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leak Cost Calculator Embed | Compton Leak Repair Pros</title>
+<link rel="canonical" href="https://comptonleakrepairpros.com/embed/leak-cost-calculator/">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="pt-embed">
+<main id="main" class="embed-wrap">
+
+<style>
+.e-tab{display:inline-block;background:#1f1f1f;border:1px solid #383530;border-radius:6px;padding:.38rem .8rem;font-size:.85rem;cursor:pointer;font-weight:600;color:#b9b3a8;margin:.2rem}
+.e-tab.on,.e-tab:hover{background:#F2A32C;color:#1a1000;border-color:#F2A32C}
+.e-input{width:100%;background:#1f1f1f;border:1px solid #383530;border-radius:6px;color:#f5f4f1;padding:.55rem .8rem;font-size:.95rem;margin:.5rem 0 .25rem}
+.e-input:focus{outline:2px solid #F2A32C;border-color:#F2A32C}
+</style>
+<div class="u-cc5f83">
+<p class="u-598d45">Leak Cost Calculator <span class="u-ee76d5">City of Compton Rates</span></p>
+<div class="u-2bdb8f">
+<button class="e-tab on" data-t="faucet" data-call="eSetType" data-arg="faucet">Dripping Faucet</button>
+<button class="e-tab" data-t="toilet" data-call="eSetType" data-arg="toilet">Running Toilet</button>
+<button class="e-tab" data-t="trickle" data-call="eSetType" data-arg="trickle">Trickle/Stream</button>
+<button class="e-tab" data-t="irrigation" data-call="eSetType" data-arg="irrigation">Irrigation</button>
+</div>
+<div class="u-fa9aec e-panel show" id="ep-faucet">
+<div class="u-69e80a">
+<button class="e-tab" data-call="eSetDrips" data-arg="10">Slow (10)</button>
+<button class="e-tab on" data-call="eSetDrips" data-arg="60">Steady (60)</button>
+<button class="e-tab" data-call="eSetDrips" data-arg="120">Fast (120)</button>
+</div>
+<input class="e-input" id="e-drips" min="1" type="number" value="60"/>
+</div>
+<div class="is-hidden e-panel" id="ep-toilet">
+<input class="e-input" id="e-toilet" type="number"/>
+</div>
+<div class="is-hidden e-panel" id="ep-trickle">
+<input class="e-input" id="e-gph" type="number"/>
+</div>
+<div class="is-hidden e-panel" id="ep-irrigation">
+<input class="e-input" id="e-igph" type="number" value="60"/>
+</div>
+<div class="u-b33383">
+<label class="u-d27fbd">Number of fixtures:</label>
+<input class="u-ff6578 e-input" id="e-count" max="20" min="1" type="number" value="1"/>
+</div>
+<div class="is-hidden u-139a22" id="e-result"></div>
+</div>
+<p class="embed-credit">Powered by <a class="embed-credit-link" href="https://comptonleakrepairpros.com">Compton Leak Repair Pros</a></p><script src="/js/tools/embed-leak-cost-calculator.js" defer></script>
+<p class="embed-credit">Powered by <a href="https://comptonleakrepairpros.com/">Compton Leak Repair Pros</a></p>
+</main>
+</body>
+</html>
