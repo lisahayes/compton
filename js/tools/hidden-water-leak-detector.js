@@ -1,5 +1,6 @@
+function rateOf(id) { var v = parseFloat(document.getElementById(id).value); return v > 0 ? v : NaN; }
+function money(n, suf) { return isNaN(n) ? "Enter your rate" : "$" + n.toFixed(2) + suf; }
 
-var T1_RATE = 2.67;
 var HCF_GAL = 748;
 var leakUnit = "gallons";
 
@@ -46,12 +47,12 @@ function t1Calc() {
   var gpm = gpd * 30.44;
   var gpy = gpd * 365;
   var hcf = gpm / HCF_GAL;
-  var cost = hcf * (parseFloat(document.getElementById("t1-rate").value) || T1_RATE);
+  var cost = hcf * rateOf("t1-rate");
 
   document.getElementById("t1-gph").textContent = gph.toFixed(2) + " gal/hr";
   document.getElementById("t1-gpd").textContent = gpd.toFixed(1) + " gal/day";
   document.getElementById("t1-gpm").textContent = Math.round(gpm) + " gal/month";
-  document.getElementById("t1-cost").textContent = "$" + cost.toFixed(2) + "/month";
+  document.getElementById("t1-cost").textContent = money(cost, "/month");
 
   var sevEl = document.getElementById("t1-severity");
   var sevMsg, sevCls;

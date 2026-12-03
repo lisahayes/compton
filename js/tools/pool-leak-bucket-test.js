@@ -1,5 +1,6 @@
+function rateOf(id) { var v = parseFloat(document.getElementById(id).value); return v > 0 ? v : NaN; }
+function money(n, suf) { return isNaN(n) ? "Enter your rate" : "$" + n.toFixed(2) + suf; }
 
-var POOL_RATE = 2.67;
 var POOL_GAL = 748;
 
 function poolSetShape(s) {
@@ -45,14 +46,14 @@ function poolCalc() {
   var gpd = sqft * leakIn * 0.6233;
   var gpm = gpd * 30.44;
   var hcf = gpm / POOL_GAL;
-  var cost = hcf * (parseFloat(document.getElementById("p-rate").value) || POOL_RATE);
+  var cost = hcf * rateOf("p-rate");
 
   result.classList.add("show"); result.classList.remove("is-hidden");
 
   document.getElementById("p-bucket-out").textContent = bucketDrop.toFixed(2) + " inches (estimated evaporation rate)";
   document.getElementById("p-leak-out").textContent = leakIn > 0 ? (leakIn.toFixed(3) + " inches more than bucket") : "No excess loss beyond evaporation";
   document.getElementById("p-gpd-out").textContent = leakIn > 0 ? (gpd.toFixed(1) + " gallons/day") : "0 (no leak detected)";
-  document.getElementById("p-cost-out").textContent = leakIn > 0 ? ("$" + cost.toFixed(2) + "/month at the rate entered") : "$0";
+  document.getElementById("p-cost-out").textContent = leakIn > 0 ? (money(cost, "/month at the rate entered")) : "$0";
 
   var verdict = document.getElementById("p-verdict");
   var verdictMsg, verdictCls;

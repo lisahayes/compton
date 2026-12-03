@@ -1,5 +1,4 @@
 
-var E_RATE1 = 2.67;
 var E_HCF = 748;
 var etype = "faucet";
 
@@ -29,7 +28,7 @@ function eCalc() {
     gpd = (d * 60 * 24) / 15140;
   } else if (etype === "toilet") {
     var ov = parseFloat(document.getElementById("e-toilet").value);
-    gpd = isNaN(ov) ? 480 : ov;
+    gpd = isNaN(ov) ? 200 : ov;
   } else if (etype === "trickle") {
     gpd = (parseFloat(document.getElementById("e-gph").value) || 0) * 24;
   } else {
@@ -37,10 +36,9 @@ function eCalc() {
   }
   gpd *= count;
   var gpm = gpd * 30.44;
-  var cost = (gpm / E_HCF) * E_RATE1;
   var r = document.getElementById("e-result");
   r.innerHTML = "<strong class='e-big'>" + Math.round(gpm) + " gal/month</strong>"
-    + "<br><span class='e-mut'>Water bill impact: <strong class='e-hi'>$" + cost.toFixed(2) + "/month</strong> (City of Compton 2014 Tier 1 rate; check your bill)</span>"
+    + "<br><span class='e-mut'>That is about <strong class='e-hi'>" + (gpm / E_HCF).toFixed(1) + " HCF/month</strong>. Multiply by the rate per HCF on your own bill for an estimate.</span>"
     + "<br><span class='e-small'>Sewer also billed on same statement. Call for combined rate.</span>";
   r.classList.remove("is-hidden");
 }

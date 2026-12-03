@@ -1,7 +1,6 @@
+function rateOf(id) { var v = parseFloat(document.getElementById(id).value); return v > 0 ? v : NaN; }
+function money(n, suf) { return isNaN(n) ? "Enter your rate" : "$" + n.toFixed(2) + suf; }
 
-var T2_RATE1 = 2.67;
-var T2_RATE2 = 3.09;
-var T2_TIER_BREAK = 20;
 var HCF_GAL2 = 748;
 var ltype = "faucet";
 var dripsPerMin = 60;
@@ -39,7 +38,7 @@ function t2Calc() {
     gpd = (d * 60 * 24) / 15140;
   } else if (ltype === "toilet") {
     var ov = parseFloat(document.getElementById("t2-toilet-ov").value);
-    gpd = isNaN(ov) ? 480 : ov;
+    gpd = isNaN(ov) ? 200 : ov;
   } else if (ltype === "trickle") {
     var gph = parseFloat(document.getElementById("t2-gph").value) || 0;
     gpd = gph * 24;
@@ -53,7 +52,7 @@ function t2Calc() {
   var gpm = gpd * 30.44;
   var gpy = gpd * 365;
   var hcf = gpm / HCF_GAL2;
-  var cost = hcf * (parseFloat(document.getElementById("t2-rate").value) || T2_RATE1);
+  var cost = hcf * rateOf("t2-rate");
   var costY = cost * 12;
 
   var result = document.getElementById("t2-result");
@@ -62,16 +61,11 @@ function t2Calc() {
   document.getElementById("t2-gpd").textContent = gpd.toFixed(1) + " gal/day";
   document.getElementById("t2-gpm").textContent = Math.round(gpm) + " gal/month";
   document.getElementById("t2-gpy").textContent = Math.round(gpy) + " gal/year";
-  document.getElementById("t2-cost-m").textContent = "$" + cost.toFixed(2) + "/month";
-  document.getElementById("t2-cost-y").textContent = "$" + costY.toFixed(2) + "/year";
+  document.getElementById("t2-cost-m").textContent = money(cost, "/month");
+  document.getElementById("t2-cost-y").textContent = money(costY, "/year");
 
   var tierNote = document.getElementById("t2-tier-note");
-  if (hcf >= T2_TIER_BREAK) {
-    tierNote.textContent = "At this rate your monthly use may enter Tier 2 ($" + T2_RATE2.toFixed(2) + "/HCF). City of Compton Tier 2 begins at 20 HCF (14,960 gallons) per month. Check your own bill for current rates.";
-    tierNote.classList.remove("is-hidden");
-  } else {
-    tierNote.classList.add("is-hidden");
-  }
+  tierNote.classList.add("is-hidden");
 
   var irrigNote = document.getElementById("t2-irrig-note");
   irrigNote.classList.toggle("is-hidden", !(ltype === "irrigation"));
