@@ -49,7 +49,7 @@ strong{color:var(--ink)}
 .topbar-phone{color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
 .topbar-phone:hover{color:var(--ochre)}
 .site-header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:500;box-shadow:0 2px 10px rgba(30,58,43,.05)}
-.nav-inner{display:flex;align-items:center;gap:1rem;min-height:72px}
+.nav-inner{display:flex;align-items:center;gap:1rem;min-height:72px;max-width:1480px}
 .logo{flex:none}
 .logo img{height:44px;width:auto;max-width:232px}
 .desk-nav{margin-left:auto}
@@ -59,7 +59,7 @@ strong{color:var(--ink)}
 .nav-links>li>a:hover,.has-dd:focus-within>a{background:var(--leaf);color:var(--green)}
 .dd-trigger::after{content:"";display:inline-block;width:.42rem;height:.42rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 0 .2rem .45rem}
 .dropdown{list-style:none;margin:0;position:absolute;top:calc(100% + 4px);left:0;min-width:250px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-lg);padding:.45rem;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .15s,transform .15s,visibility .15s;z-index:600;max-height:72vh;overflow-y:auto}
-.dd-wide{min-width:520px;columns:2;column-gap:.4rem}
+.dd-wide{left:auto;right:0;min-width:520px;columns:2;column-gap:.4rem}
 .has-dd:hover>.dropdown,.has-dd:focus-within>.dropdown,.has-dd.open>.dropdown{opacity:1;visibility:visible;transform:translateY(0)}
 .dropdown li{margin:0;break-inside:avoid}
 .dropdown a{display:block;padding:.42rem .7rem;border-radius:var(--r-sm);color:var(--ink-2);text-decoration:none;font-size:.9rem}
@@ -77,7 +77,7 @@ strong{color:var(--ink)}
 .drawer-links{list-style:none;margin:0 0 1rem}
 .drawer-links a{display:block;padding:.8rem .3rem;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
 .drawer-call{width:100%}
-@media (max-width:1320px){.nav-top{display:none}}
+@media (max-width:1430px){.nav-top{display:none}}
 @media (max-width:900px){.nav-call{display:none}}
 @media (max-width:768px){.desk-nav,.nav-call{display:none}.hamburger{display:flex}.topbar-note{display:none}.topbar-inner{justify-content:center}.logo img{height:38px}}
 
