@@ -1,55 +1,52 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leak Cost Calculator Embed | Compton Leak Repair Pros</title>
-<link rel="canonical" href="https://comptonleakrepairpros.com/embed/leak-cost-calculator/">
-<meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="/css/main.4bd9dc58fc.css">
-</head>
-<body class="pt-embed">
-<main id="main" class="embed-wrap">
-
-<style>
-.e-tab{display:inline-block;background:#1f1f1f;border:1px solid #383530;border-radius:6px;padding:.38rem .8rem;font-size:.85rem;cursor:pointer;font-weight:600;color:#b9b3a8;margin:.2rem}
-.e-tab.on,.e-tab:hover{background:#F2A32C;color:#1a1000;border-color:#F2A32C}
-.e-input{width:100%;background:#1f1f1f;border:1px solid #383530;border-radius:6px;color:#f5f4f1;padding:.55rem .8rem;font-size:.95rem;margin:.5rem 0 .25rem}
-.e-input:focus{outline:2px solid #F2A32C;border-color:#F2A32C}
-</style>
-<div class="u-cc5f83">
-<p class="u-598d45">Leak Cost Calculator <span class="u-ee76d5">City of Compton Rates</span></p>
-<div class="u-2bdb8f">
-<button class="e-tab on" data-t="faucet" data-call="eSetType" data-arg="faucet">Dripping Faucet</button>
-<button class="e-tab" data-t="toilet" data-call="eSetType" data-arg="toilet">Running Toilet</button>
-<button class="e-tab" data-t="trickle" data-call="eSetType" data-arg="trickle">Trickle/Stream</button>
-<button class="e-tab" data-t="irrigation" data-call="eSetType" data-arg="irrigation">Irrigation</button>
-</div>
-<div class="u-fa9aec e-panel show" id="ep-faucet">
-<div class="u-69e80a">
-<button class="e-tab" data-call="eSetDrips" data-arg="10">Slow (10)</button>
-<button class="e-tab on" data-call="eSetDrips" data-arg="60">Steady (60)</button>
-<button class="e-tab" data-call="eSetDrips" data-arg="120">Fast (120)</button>
-</div>
-<input class="e-input" id="e-drips" min="1" type="number" value="60"/>
-</div>
-<div class="is-hidden e-panel" id="ep-toilet">
-<input class="e-input" id="e-toilet" type="number"/>
-</div>
-<div class="is-hidden e-panel" id="ep-trickle">
-<input class="e-input" id="e-gph" type="number"/>
-</div>
-<div class="is-hidden e-panel" id="ep-irrigation">
-<input class="e-input" id="e-igph" type="number" value="60"/>
-</div>
-<div class="u-b33383">
-<label class="u-d27fbd">Number of fixtures:</label>
-<input class="u-ff6578 e-input" id="e-count" max="20" min="1" type="number" value="1"/>
-</div>
-<div class="is-hidden u-139a22" id="e-result"></div>
-</div>
-<p class="embed-credit">Powered by <a class="embed-credit-link" href="https://comptonleakrepairpros.com">Compton Leak Repair Pros</a></p><script src="/js/tools/embed-leak-cost-calculator.js" defer></script>
-<p class="embed-credit">Powered by <a href="https://comptonleakrepairpros.com/">Compton Leak Repair Pros</a></p>
-</main>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://comptonleakrepairpros.com/embed/leak-cost-calculator/"><link rel="stylesheet" href="/assets/cp-style-be2cc0fb4b6a.css"><title>Compton Water Loss Calculator Embed</title></head><body class="pu-embed"><main><section class="pu-interactive" id="tool"><h2>Estimate water lost from a measured sample</h2><p>Enter a measured volume and the time it took, then estimate daily and total loss. Optional cost uses the water rate you enter; wastewater, fixed fees and repairs are excluded.</p><form data-pu-tool="cost"><div class="pu-tool-fields"><label>Volume collected or metered<input name="volume" type="number" min="0" step="any" inputmode="decimal" required></label><label>Volume units<select name="measure" required><option value="gal">US gallons</option><option value="floz">US fluid ounces</option></select></label><label>Minutes measured<input name="minutes" type="number" min="0.01" step="any" inputmode="decimal" required></label><label>Hours of flow per day<input name="hours" type="number" min="0.01" max="24" step="any" inputmode="decimal" required></label><label>Days to estimate<input name="days" type="number" min="1" step="1" inputmode="decimal" required></label><label>Optional water rate, dollars per 1,000 US gallons<input name="rate" type="number" min="0" step="any" inputmode="decimal"></label></div><div class="pu-actions"><button class="pu-call" type="submit">Calculate water loss</button><button class="pu-secondary" type="reset">Clear</button></div><p class="pu-tool-result" role="status" aria-live="polite" hidden></p></form></section><script>(() => {
+  const form = document.querySelector('form[data-pu-tool]');
+  if (!form) return;
+  const result = form.querySelector('[role=status]');
+  const read = key => form.elements.namedItem(key);
+  const val = key => read(key).value;
+  const check = key => read(key).checked;
+  const number = key => Number(val(key));
+  const fmt = (x,n=2) => x.toLocaleString('en-US',{maximumFractionDigits:n});
+  const money = x => x.toLocaleString('en-US',{style:'currency',currency:'USD'});
+  const report = (heading, body) => {const strong=document.createElement('strong');strong.textContent=heading;result.replaceChildren(strong,document.createElement('br'),document.createTextNode(body));result.hidden=false;};
+  const ensure = (x,min,max=1e9) => Number.isFinite(x) && x >= min && x <= max;
+  const rateFor = gal => !val('rate') ? '' : ` At the entered rate, that volume would cost ${money(gal*number('rate')/1000)} for water only.`;
+  form.addEventListener('reset',()=>{result.hidden=true; result.replaceChildren();});
+  form.addEventListener('input',()=>{if(!result.hidden){result.hidden=true;result.replaceChildren();}});
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const mode=form.dataset.puTool;
+    if ((mode==='meter'||mode==='cost') && val('rate') && !ensure(number('rate'),0,10000)) {report('Check the rate.','Enter a nonnegative water rate per 1,000 US gallons from the relevant provider.');return;}
+    if (mode==='meter') {
+      const first=number('first'), second=number('second'), hours=number('hours');
+      if(!ensure(first,0)||!ensure(second,0)||!ensure(hours,.01,8760)||second<first){report('Check the readings.','Use both readings from the same meter, in time order, and enter a positive time interval.');return;}
+      const total=(second-first)*(val('units')==='ft3'?7.4805:1);
+      if(total===0){report('No measured change.','No measurable water passed during the entered interval. This does not rule out an intermittent leak.');return;}
+      report(`${fmt(total/hours,3)} US gallons per hour on average`,`${fmt(total,3)} US gallons were measured over ${fmt(hours)} hours. That does not identify which part of the system used the water.`+rateFor(total));
+    }
+    if (mode==='cost') {
+      const volume=number('volume'), minutes=number('minutes'), hours=number('hours'), days=number('days');
+      if(!ensure(volume,0,1000000)||!ensure(minutes,.01,10080)||!ensure(hours,.01,24)||!ensure(days,1,36500)||!Number.isInteger(days)) {report('Check the measurement.','Enter a nonnegative volume, a positive measurement time, up to 24 hours per day, and a whole number of days.');return;}
+      const each=val('measure')==='floz'?volume/128:volume;
+      const hourly=each*60/minutes; const daily=hourly*hours;const total=daily*days;
+      report(`${fmt(total,3)} US gallons over ${fmt(days,0)} ${days===1?'day':'days'}`, `${fmt(daily,3)} US gallons per day if flow continues for the entered hours. This assumes the measured flow stays the same.`+rateFor(total));
+    }
+    if (mode==='pool') {
+      const pool=number('pool'), bucket=number('bucket'), hours=number('hours');
+      if (check('interrupted')) {report('Repeat the test.','An interruption makes this comparison unreliable. Start again during a controlled window.');return;}
+      if (!ensure(pool,0,1000)||!ensure(bucket,0,1000)||!ensure(hours,.01,168)) {report('Check the sample.','Use positive elapsed time of up to one week and nonnegative drops measured in the same unit.');return;}
+      const delta=pool-bucket, unit=val('units')==='in'?'inches':'millimeters';
+      if (delta<=0) {report('The pool did not fall farther than the reference.','This comparison does not show extra water loss in the entered window. It does not rule out intermittent loss.');return;}
+      report(`Pool fell ${fmt(delta,3)} ${unit} farther.`,`That is over ${fmt(hours)} hours. Compare the difference with the precision of your marks. A repeatable difference may support a leak check, but the pool and reference may evaporate at different rates. This does not locate the source.`);
+    }
+    if (mode==='slab') {
+      const data=[['meter','meter movement'],['sound','running-water sound'],['warm','unexpected floor warmth'],['wet','damp or spreading area'],['use','timing after fixture use'],['weather','timing after rain or snowmelt']];
+      const observations=data.filter(a=>check(a[0])).map(a=>a[1]);
+      if(!observations.length){report('No observations selected.','That does not rule out a leak. Record what changed, where you noticed it and when.');return;}
+      const next=check('use')||check('weather')?' Tell the provider which use or weather event came first to help choose the right test.':' Note the affected room and when the signs repeat.';
+      report(`${observations.length} observation${observations.length>1?'s':''} to share.`,observations.join('; ')+'.'+next+' The list does not locate a leak or tell you where to open a surface.');
+    }
+  });
+})();
+</script></main></body></html>
